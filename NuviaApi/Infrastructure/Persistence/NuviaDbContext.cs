@@ -8,4 +8,10 @@ public class NuviaDbContext : DbContext
     public NuviaDbContext(DbContextOptions<NuviaDbContext> options) : base(options)
     {
     }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(NuviaDbContext).Assembly);
+    }
 }

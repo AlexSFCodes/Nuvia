@@ -46,6 +46,10 @@ namespace NuviaApi.Infrastructure.Persistence.Migrations
 
                     b.HasKey("IdUsuario");
 
+                    b.HasIndex("email")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Usuarios_email");
+
                     b.ToTable("Usuarios");
                 });
 #pragma warning restore 612, 618
