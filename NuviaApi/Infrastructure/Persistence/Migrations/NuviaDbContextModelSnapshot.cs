@@ -52,6 +52,47 @@ namespace NuviaApi.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Usuarios");
                 });
+
+            modelBuilder.Entity("NuviaApi.Modules.Hogares.Models.Hogar", b =>
+                {
+                    b.Property<int>("IdUsuario")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Presupuesto")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.PrimitiveCollection<string>("Restricciones")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TamanoHogar")
+                        .HasColumnType("int");
+
+                    b.HasKey("IdUsuario")
+                        .HasName("PK_Hogares");
+
+                    b.ToTable("Hogares", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Hogares_Presupuesto", "[Presupuesto] >= 0");
+
+                            t.HasCheckConstraint("CK_Hogares_RestriccionesJson", "ISJSON([Restricciones]) = 1");
+
+                            t.HasCheckConstraint("CK_Hogares_TamanoHogar", "[TamanoHogar] >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("NuviaApi.Modules.Hogares.Models.Hogar", b =>
+                {
+                    b.HasOne("NuviaApi.Modules.Auth.Models.Usuario", "Usuario")
+                        .WithOne()
+                        .HasForeignKey("NuviaApi.Modules.Hogares.Models.Hogar", "IdUsuario")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_Hogares_Usuarios_IdUsuario");
+
+                    b.Navigation("Usuario");
+                });
 #pragma warning restore 612, 618
         }
     }

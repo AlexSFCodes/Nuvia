@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using NuviaApi.Infrastructure.Persistence;
 using NuviaApi.Modules.Auth.Models;
 using NuviaApi.Modules.Auth.Services;
+using NuviaApi.Modules.Hogares.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,7 @@ builder.Services.AddDbContext<NuviaDbContext>(options =>
 
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<HogarService>();
 
 builder.Services.AddAuthentication(BearerTokenDefaults.AuthenticationScheme)
     .AddBearerToken(options => options.BearerTokenExpiration = TimeSpan.FromHours(1));
