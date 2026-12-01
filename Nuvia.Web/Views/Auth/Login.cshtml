@@ -1,0 +1,27 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<section class="panel">
+    <h1>Iniciar sesión</h1>
+    <p class="ayuda">Entra con el correo y la contraseña de tu cuenta.</p>
+
+    <form method="post" asp-action="Login">
+        <div asp-validation-summary="ModelOnly" class="aviso"></div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" autocomplete="email" />
+        <span asp-validation-for="Email" class="campo-error"></span>
+
+        <label asp-for="Password"></label>
+        <input asp-for="Password" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="campo-error"></span>
+
+        <button type="submit">Entrar</button>
+    </form>
+    <p class="enlace-pie">¿No tienes cuenta? <a asp-action="Register">Regístrate</a></p>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

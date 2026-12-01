@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="NuviaApi/NuviaApi.csproj" />
+  <Project Path="Nuvia.Web/Nuvia.Web.csproj" />
   <Project Path="NuviaApp/NuviaApp.csproj" />
 </Solution>
