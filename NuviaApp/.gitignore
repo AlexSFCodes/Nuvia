@@ -1,0 +1,44 @@
+# .NET build outputs
+[Bb]in/
+[Oo]bj/
+artifacts/
+TestResults/
+
+# Visual Studio and local IDE settings
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local logs
+*.log
+
+# Signing keys and provisioning profiles
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+
+# Generated application packages
+*.apk
+*.aab
+*.ipa
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

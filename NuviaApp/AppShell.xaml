@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="NuviaApp.AppShell"
+       Title="Nuvia"
+       FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="#FFFFFF"
+       Shell.ForegroundColor="#247452"
+       Shell.TitleColor="#20352C"
+       Shell.TabBarBackgroundColor="#FFFFFF"
+       Shell.TabBarTitleColor="#247452"
+       Shell.TabBarUnselectedColor="#68786F">
+    <TabBar x:Name="MainTabs" />
+</Shell>
