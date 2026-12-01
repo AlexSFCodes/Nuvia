@@ -1,0 +1,51 @@
+@model DetalleAlimentoPagina
+@{
+    ViewData["Title"] = Model.Alimento.Nombre;
+}
+
+<section class="panel">
+    <p class="volver"><a asp-action="Index">Volver al catálogo</a></p>
+    <h1>@Model.Alimento.Nombre</h1>
+    <dl class="datos">
+        <div>
+            <dt>Categoría</dt>
+            <dd>@Model.Alimento.Categoria</dd>
+        </div>
+        <div>
+            <dt>Cantidad</dt>
+            <dd>@Model.Alimento.Cantidad.ToString("0.###") @Model.Alimento.UnidadMedida</dd>
+        </div>
+    </dl>
+</section>
+
+<section class="panel">
+    <h2>Negocios que lo ofrecen</h2>
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorOfertas))
+    {
+        <p class="aviso error">@Model.ErrorOfertas</p>
+    }
+    else if (Model.Ofertas.Count == 0)
+    {
+        <p class="vacio">Ningún negocio ofrece este alimento.</p>
+    }
+    else
+    {
+        <ul class="lista">
+            @foreach (var oferta in Model.Ofertas)
+            {
+                <li class="oferta">
+                    <div>
+                        <strong>@oferta.NombreNegocio</strong>
+                        <span>@oferta.Sector</span>
+                        <span class="precio">@oferta.Precio.ToString("0.00")</span>
+                    </div>
+                    <form method="post" asp-action="Comprar">
+                        <input type="hidden" name="idAlimento" value="@Model.Alimento.IdAlimento" />
+                        <input type="hidden" name="idUsuario" value="@oferta.IdUsuario" />
+                        <button type="submit">Comprar</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+</section>

@@ -1,31 +1,308 @@
-html {
-  font-size: 14px;
+:root {
+  --tinta: #1c1917;
+  --suave: #57534e;
+  --linea: #e7e5e4;
+  --fondo: #f5f5f4;
+  --papel: #ffffff;
+  --acento: #0f766e;
+  --acento-oscuro: #115e59;
+  --ok: #ecfdf5;
+  --ok-texto: #065f46;
+  --error: #fef2f2;
+  --error-texto: #991b1b;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+* {
+  box-sizing: border-box;
 }
 
 body {
-  margin-bottom: 60px;
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--tinta);
+  background: var(--fondo);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+a {
+  color: var(--acento-oscuro);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--papel);
+  border-bottom: 1px solid var(--linea);
+}
+
+.marca {
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.menu a {
+  color: var(--suave);
+  text-decoration: none;
+  padding: 0.35rem 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+
+.menu a.activo {
+  color: var(--tinta);
+  border-bottom-color: var(--acento);
+}
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+  color: var(--suave);
+}
+
+.pagina {
+  width: min(42rem, calc(100% - 2rem));
+  margin: 1.5rem auto 3rem;
+}
+
+.panel {
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+h1, h2 {
+  margin: 0 0 0.35rem;
+  font-weight: 650;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+.ayuda, .vacio, .volver {
+  color: var(--suave);
+  margin: 0 0 1rem;
+}
+
+form {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+}
+
+input, textarea, button, .boton-secundario {
+  font: inherit;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tinta);
+}
+
+button, .boton-secundario {
+  margin-top: 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  background: var(--acento);
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+button:hover, .boton-secundario:hover {
+  background: var(--acento-oscuro);
+}
+
+button.texto {
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  background: transparent;
+  color: var(--suave);
+  border: 1px solid var(--linea);
+}
+
+.busqueda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.busqueda input {
+  flex: 1 1 12rem;
+}
+
+.busqueda button, .busqueda .boton-secundario {
+  margin-top: 0;
+}
+
+.aviso {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+}
+
+.aviso.ok {
+  background: var(--ok);
+  color: var(--ok-texto);
+}
+
+.aviso.error,
+.validation-summary-errors,
+.campo-error {
+  background: var(--error);
+  color: var(--error-texto);
+}
+
+.validation-summary-valid {
+  display: none;
+}
+
+.validation-summary-errors {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+}
+
+.validation-summary-errors ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.campo-error {
+  display: block;
+  background: transparent;
+  font-size: 0.85rem;
+}
+
+.campo-error:empty, .aviso.error:empty {
+  display: none;
+}
+
+.enlace-pie {
+  margin: 1rem 0 0;
+}
+
+.datos {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.datos div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.datos dt {
+  color: var(--suave);
+  font-size: 0.85rem;
+}
+
+.datos dd {
+  margin: 0;
+}
+
+.lista-simple {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.lista a {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lista a:hover, .oferta:hover {
+  border-color: #a8a29e;
+}
+
+.lista span, .precio {
+  color: var(--suave);
+  font-size: 0.92rem;
+}
+
+.precio {
+  color: var(--tinta);
+  font-weight: 650;
+}
+
+.oferta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+
+.oferta div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.oferta form {
+  display: flex;
+  align-items: center;
+}
+
+.oferta button {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.interruptor input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
 }
