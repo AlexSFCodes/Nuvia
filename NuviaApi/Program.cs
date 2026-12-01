@@ -5,6 +5,9 @@ using NuviaApi.Infrastructure.Persistence;
 using NuviaApi.Modules.Auth.Models;
 using NuviaApi.Modules.Auth.Services;
 using NuviaApi.Modules.Hogares.Services;
+using NuviaApi.Modules.Alimentos.Services;
+using NuviaApi.Modules.Negocios.Services;
+using NuviaApi.Modules.Compras.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +20,10 @@ builder.Services.AddDbContext<NuviaDbContext>(options =>
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<HogarService>();
+builder.Services.AddScoped<AlimentoService>();
+builder.Services.AddScoped<NegocioService>();
+builder.Services.AddScoped<AlimentoOfrecidoService>();
+builder.Services.AddScoped<CompraService>();
 
 builder.Services.AddAuthentication(BearerTokenDefaults.AuthenticationScheme)
     .AddBearerToken(options => options.BearerTokenExpiration = TimeSpan.FromHours(1));
