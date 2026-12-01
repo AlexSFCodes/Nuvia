@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using Nuvia.Web.Models;
-using Nuvia.Web.Services;
 using System.Diagnostics;
 
 namespace Nuvia.Web.Controllers
@@ -9,12 +8,7 @@ namespace Nuvia.Web.Controllers
     {
         public IActionResult Index()
         {
-            if (SesionNuvia.EstaActiva(HttpContext))
-            {
-                return RedirectToAction("Index", "Catalogo");
-            }
-
-            return RedirectToAction("Login", "Auth");
+            return View();
         }
 
         public IActionResult Privacy()

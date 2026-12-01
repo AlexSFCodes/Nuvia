@@ -1,39 +1,50 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Nuvia</title>
+    <title>@ViewData["Title"] - Nuvia.Web</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Nuvia.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
-    @{
-        var autenticado = Context.Session.GetString("AccessToken") is not null;
-        var nombre = Context.Session.GetString("NombreUsuario");
-        var controlador = ViewContext.RouteData.Values["controller"]?.ToString();
-    }
-    <header class="barra">
-        <a class="marca" asp-controller="@(autenticado ? "Catalogo" : "Auth")" asp-action="@(autenticado ? "Index" : "Login")">Nuvia</a>
-        @if (autenticado)
-        {
-            <nav class="menu">
-                <a class="@(controlador == "Cuenta" ? "activo" : null)" asp-controller="Cuenta" asp-action="Index">Cuenta</a>
-                <a class="@(controlador == "Catalogo" ? "activo" : null)" asp-controller="Catalogo" asp-action="Index">Catálogo</a>
-                <a class="@(controlador == "Compras" ? "activo" : null)" asp-controller="Compras" asp-action="Index">Compras</a>
-            </nav>
-            <div class="sesion">
-                <span>@nombre</span>
-                <form method="post" asp-controller="Auth" asp-action="Salir">
-                    <button type="submit" class="texto">Salir</button>
-                </form>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Nuvia.Web</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        }
+        </nav>
     </header>
-    <main class="pagina">
-        <partial name="_Mensaje" />
-        @RenderBody()
-    </main>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - Nuvia.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
